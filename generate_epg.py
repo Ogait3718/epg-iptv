@@ -42,7 +42,10 @@ EPGSHARE = "https://epgshare01.online/epgshare01/epg_ripper_{}.xml.gz"
 # Por país:
 #   groups  – regex sobre group-title (os grupos 24/7 e VOD ficam de fora)
 #   suffix  – canais de outros grupos cujo nome termina neste código também entram
-#   epg     – fontes XMLTV (nome, url, tipo); tipo "meo" = IDs são códigos MEO
+#   epg     – fontes XMLTV (nome, url, tipo[, só_estes]); tipo "meo" = IDs são códigos MEO;
+#             só_estes = chaves (norm) que a fonte pode servir: fontes de outro país
+#             só entram nesses canais, para não trocar a grelha de um homónimo
+#             ("AMC" do Brasil no AMC português)
 #   logos   – pasta em tv-logo/tv-logos/countries; iptv – código de país no iptv-org
 #   logos_extra – outras pastas do tv-logos, para canais que a do país não tem
 COUNTRIES = {
@@ -50,11 +53,18 @@ COUNTRIES = {
         "groups": r"^Portugal( HEVC)?$", "suffix": "PT", "lang": "pt",
         "logos": "portugal", "iptv": "PT",
         "logos_extra": ["spain", "international"],
+        # as novas vão no fim: o tvg-id sai do nome na primeira fonte que tem o canal
         "epg": [
-            ("open-epg-meo", OPEN_EPG.format("portugal2"), "meo"),
             ("open-epg-nos", OPEN_EPG.format("portugal1"), "names"),
             ("open-epg-3", OPEN_EPG.format("portugal3"), "names"),
             ("epgshare01", EPGSHARE.format("PT1"), "names"),
+            ("open-epg-4", OPEN_EPG.format("portugal4"), "names"),
+            # a portugal2 deixou de usar códigos MEO: os IDs são agora nomes ("CNN.pt")
+            ("open-epg-2", OPEN_EPG.format("portugal2"), "names"),
+            ("epgshare01-br2-pt", EPGSHARE.format("BR2"), "names",
+             {"sicinternacional", "bbcworldnews"}),
+            ("epgshare01-uk-pt", EPGSHARE.format("UK1"), "names", {"travelxp"}),
+            ("epgshare01-es-pt", EPGSHARE.format("ES1"), "names", {"realmadridtv"}),
         ],
     },
     "BE": {
@@ -638,6 +648,16 @@ NAME_ALIASES = {
 }
 ALIASES = {"PT": ALIASES_PT}
 
+# Nome normalizado numa fonte EPG -> chave do canal na lista. Ao contrário dos
+# ALIASES, não mexe na chave da lista, por isso não muda logótipos.
+SOURCE_ALIASES = {
+    "PT": {"sicinternational": "sicinternacional", "toros": "torostv"},
+}
+
+# Canais de um país que são a emissão de um canal de outro país: usam o tvg-id
+# e a grelha desse canal ("CNN PT" é a CNN dos EUA; o logótipo fica o mesmo).
+CROSS_COUNTRY = {("PT", "cnnus"): ("US", "cnn")}
+
 # Nos grupos do Reino Unido e Alemanha o fornecedor abrevia "Sky" para "S"
 # (ex.: "S Sports F1", "S Cinema Premieren").
 SKY_PREFIX = {"UK", "DE"}
@@ -931,7 +951,8 @@ def load_epg_stream(src, data, cc, wanted_keys, start, end):
 def load_epg_sources(cc, wanted_keys, start, end):
     """Devolve {key: [(fonte, nome_bonito, [programmes])]} para as chaves pedidas."""
     found = {}
-    for src, url, kind in COUNTRIES[cc]["epg"]:
+    for src, url, kind, *only in COUNTRIES[cc]["epg"]:
+        only = only[0] if only else None
         log(f"- EPG {cc} {src}: {url}")
         data = fetch(url)
         if not data:
@@ -958,7 +979,8 @@ def load_epg_sources(cc, wanted_keys, start, end):
             else:
                 label = ch.findtext("display-name") or cid
             key = norm(label, cc, aliases=False)
-            if key in wanted_keys:
+            key = SOURCE_ALIASES.get(cc, {}).get(key, key)
+            if key in wanted_keys and (only is None or key in only):
                 chan_key[cid] = (key, label)
         progs = {}
         for p in root.iter("programme"):
@@ -1331,6 +1353,19 @@ def main():
             programmes.append((cid, progs))
     if not chosen:
         sys.exit("Nenhuma fonte EPG respondeu – epg.xml não foi alterado.")
+
+    # canais que são a emissão de um canal de outro país: mesmo tvg-id e mesma
+    # grelha, com os nomes do fornecedor acrescentados como <display-name>
+    for (cc, key), target in CROSS_COUNTRY.items():
+        if (cc, key) in chosen or (cc, key) not in provider_names or target not in chosen:
+            continue
+        cid, src = chosen[target]
+        chosen[(cc, key)] = (cid, f"{src} ({target[0]})")
+        ch = tv.find(f"channel[@id='{cid}']")
+        have = {d.text for d in ch.findall("display-name")}
+        for n in provider_names[(cc, key)]:
+            if n not in have:
+                ET.SubElement(ch, "display-name", lang=COUNTRIES[cc]["lang"]).text = n
 
     # Canais sem programação em nenhuma fonte mas com logótipo (ex.: Ligue 1+ Pass
     # 1-10): entram só com os nomes e o logótipo, para o TiviMate mostrar o logótipo
