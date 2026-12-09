@@ -3,8 +3,13 @@
 
 - Lê a lista M3U e identifica os canais de cada país configurado em COUNTRIES
   (Portugal, Bélgica, Brasil, França, Alemanha e Reino Unido).
-- Junta várias fontes XMLTV abertas desse país e escolhe, por canal, a que
-  tem mais programação nos próximos 7 dias -> epg.xml
+- Portugal: a grelha vem primeiro das fontes oficiais – API pública da RTP
+  (canais RTP) e API pública da grelha da MEO (restantes canais nacionais e
+  internacionais da MEO) – com as horas convertidas de Europe/Lisbon.
+  Nenhuma das duas precisa de conta, chave ou credenciais.
+- Junta várias fontes XMLTV abertas de cada país e escolhe, por canal, a
+  oficial quando existe; senão a que tem mais programação nos próximos 7 dias
+  -> epg.xml
 - Procura logótipos HD transparentes (tv-logo/tv-logos e iptv-org) e
   coloca-os no epg.xml e nas tags tvg-logo da lista.
 - Reescreve tvg-id / tvg-logo na lista para corresponderem ao epg.xml.
@@ -25,9 +30,12 @@ import os
 import re
 import sys
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from zoneinfo import ZoneInfo
 
 # --------------------------------------------------------------------------
 # Configuração
@@ -37,12 +45,46 @@ DAYS = 7
 PAST_HOURS = 6  # mantém um pouco de passado para o "catch-up" do TiviMate
 
 OPEN_EPG = "https://www.open-epg.com/files/{}.xml"
+LISBON = ZoneInfo("Europe/Lisbon")
+
+# Fontes oficiais (públicas, sem conta nem chave). As horas vêm na hora legal de
+# Portugal sem fuso; são convertidas com a regra de Europe/Lisbon (WET/WEST).
+# MEO: API usada pelo guia TV de meo.pt, um pedido por canal e por dia (ontem a +6)
+MEO_API = "https://meogouser.apps.meo.pt/Services/GridTv/GridTv.svc/"
+MEO_HEADERS = {"Origin": "https://www.meo.pt", "Referer": "https://www.meo.pt/",
+               "User-Agent": "Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) "
+                             "Chrome/144.0 Mobile Safari/537.36"}
+# RTP: grelha do site rtp.pt, por canal e "dia de emissão" (06:00 a 06:00); só dá
+# a hora de início, o fim é o início do programa seguinte
+RTP_API = "https://www.rtp.pt/EPG/json/rtp-channels-page/list-grid/tv/{}/{d.day}-{d.month}-{d.year}/lis"
+RTP_CHANNELS = {1: "RTP 1", 8: "RTP 2", 7: "RTP Notícias", 9: "RTP Memória", 6: "RTP África",
+                3: "RTP Açores", 4: "RTP Madeira", 5: "RTP Internacional"}  # 5 = "RTP Mundo"
+# a grelha da RTP Açores vem na hora dos Açores (1 h antes de Lisboa; confirmado
+# contra a MEO); as outras vêm na hora de Lisboa
+RTP_TZ = {3: ZoneInfo("Atlantic/Azores")}
+# canais MEO que não são a emissão que está na lista: "CNN PT" é a CNN dos EUA e
+# "S News PT" a Sky News do Reino Unido (a MEO tem as versões internacionais)
+MEO_SKIP = {"CNN", "SKYN"}
+# Canais de outros países que a MEO transmite com grelha completa (CallLetter ->
+# nome na lista). A epgshare01-fr tem estes canais em duplicado e um dos
+# duplicados vem 1 h adiantado; a grelha da MEO foi confirmada certa (France 2:
+# "Journal 20H" às 20:00 de Paris). ARD/ZDF/Sky News na MEO são só blocos
+# genéricos ("ARD" 20:00-20:00), por isso ficam com as outras fontes.
+MEO_FOREIGN = {
+    "FR": {"FR2HD": "France 2", "FR3HD": "France 3", "FR4HD": "France 4", "FR5HD": "France 5",
+           "ARTEHD": "Arte", "M6": "M6", "TV5HD": "TV5MONDE", "FR24F": "France 24"},
+    "BE": {"FR2HD": "France 2", "FR3HD": "France 3", "FR4HD": "France 4", "FR5HD": "France 5",
+           "ARTEHD": "Arte", "TV5HD": "TV5MONDE"},
+}
+# fontes oficiais ganham às outras sempre que cobrem pelo menos estes dias
+OFFICIAL_SOURCES = ("rtp", "meo")
+OFFICIAL_MIN_DAYS = 2
 EPGSHARE = "https://epgshare01.online/epgshare01/epg_ripper_{}.xml.gz"
 
 # Por país:
 #   groups  – regex sobre group-title (os grupos 24/7 e VOD ficam de fora)
 #   suffix  – canais de outros grupos cujo nome termina neste código também entram
-#   epg     – fontes XMLTV (nome, url, tipo[, só_estes]); tipo "meo" = IDs são códigos MEO;
+#   epg     – fontes (nome, url, tipo[, só_estes]); tipo "rtp"/"meo" = APIs oficiais;
 #             só_estes = chaves (norm) que a fonte pode servir: fontes de outro país
 #             só entram nesses canais, para não trocar a grelha de um homónimo
 #             ("AMC" do Brasil no AMC português)
@@ -55,6 +97,9 @@ COUNTRIES = {
         "logos_extra": ["spain", "international"],
         # as novas vão no fim: o tvg-id sai do nome na primeira fonte que tem o canal
         "epg": [
+            # oficiais primeiro (ver OFFICIAL_SOURCES)
+            ("rtp", RTP_API, "rtp"),
+            ("meo", MEO_API, "meo"),
             ("open-epg-nos", OPEN_EPG.format("portugal1"), "names"),
             ("open-epg-3", OPEN_EPG.format("portugal3"), "names"),
             ("epgshare01", EPGSHARE.format("PT1"), "names"),
@@ -72,6 +117,7 @@ COUNTRIES = {
         "logos": "belgium", "iptv": "BE",
         "logos_extra": ["france", "netherlands", "international"],
         "epg": [
+            ("meo", MEO_API, "meo"),
             ("open-epg-be2", OPEN_EPG.format("belgium2"), "names"),
             ("open-epg-be1", OPEN_EPG.format("belgium1"), "names"),
             ("epgshare01-be", EPGSHARE.format("BE2"), "names"),
@@ -94,6 +140,7 @@ COUNTRIES = {
         "logos": "france", "iptv": "FR",
         "logos_extra": ["international"],
         "epg": [
+            ("meo", MEO_API, "meo"),
             ("open-epg-fr1", OPEN_EPG.format("france1"), "names"),
             ("open-epg-fr2", OPEN_EPG.format("france2"), "names"),
             ("open-epg-fr3", OPEN_EPG.format("france3"), "names"),
@@ -200,6 +247,12 @@ IMGUR_MIRROR = "https://raw.githubusercontent.com/Ogait3718/epg-iptv/main/logos/
 # para os logótipos dos EUA virem todos do repositório; nome = servidor + caminho
 US_EXT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logos", "us", "ext")
 US_EXT_MIRROR = "https://raw.githubusercontent.com/Ogait3718/epg-iptv/main/logos/us/ext/{}"
+# Restantes países: cópias dos logótipos que vinham de outros servidores (Wikimedia,
+# RTP, IOL...). A Wikimedia já responde 429 quando o TiviMate pede muitos de uma
+# vez (como o imgur); com a cópia no repositório o logótipo não desaparece.
+# Mesmo nome de ficheiro que os dos EUA (ext_logo_name).
+EXT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logos", "ext")
+EXT_MIRROR = "https://raw.githubusercontent.com/Ogait3718/epg-iptv/main/logos/ext/{}"
 # logótipos atuais na Wikimedia Commons (confirmados na infobox da Wikipédia)
 COMMONS = "https://upload.wikimedia.org/wikipedia/commons/thumb/{0}/960px-{1}.png"
 CNBC_2025 = COMMONS.format("b/bc/CNBC_2025.svg", "CNBC_2025.svg")
@@ -398,7 +451,8 @@ US_BRAND_LOGOS = {
     "stadium": REPO_LOGOS.format("us/stadium"), "btn": REPO_LOGOS.format("us/btn"),
 }
 
-# Códigos usados pela fonte MEO -> nome do canal
+# Códigos (CallLetter) da MEO -> nome do canal como fica na lista. Os que não
+# estão aqui usam o nome que a própria MEO dá ao canal.
 MEO_CODES = {
     "RTP1": "RTP 1", "RTP2": "RTP 2", "RTPN": "RTP Notícias", "RTPA": "RTP África",
     "RTPACR": "RTP Açores", "RTPMA": "RTP Madeira", "RTPM": "RTP Memória",
@@ -422,7 +476,7 @@ MEO_CODES = {
     "HISTHD": "Canal História", "ODISSHD": "Odisseia", "NGHD": "National Geographic",
     "WILDHD": "National Geographic WILD", "DISCVHD": "Discovery",
     "ID": "ID Investigation Discovery", "TLC": "TLC", "HGTV": "HGTV",
-    "24KTHD": "24Kitchen", "CASACOZ": "Casa e Cozinha", "TRAHD": "Travel Channel",
+    "24KTHD": "24Kitchen", "CASACOZ": "Casa e Cozinha", "TRAHD": "Trace Urban",
     "TRAXP": "TravelXP", "CAÇAPHD": "Caça e Pesca", "CAÇAVHD": "Caça Vision",
     "DISNY": "Disney Channel", "DISNYJ": "Disney Junior", "PANDA": "Canal Panda",
     "PANDAK": "Panda Kids", "CART": "Cartoon Network", "CNITO": "Cartoonito",
@@ -431,7 +485,7 @@ MEO_CODES = {
     "C180": "Canal 180", "QHD": "Canal Q", "GALERIA": "Canal Galeria",
     "AZORES": "Azores TV", "KURIAKO": "Kuriakos TV", "CNOVA": "Canção Nova",
     "LVTVHD": "Localvisão TV", "CONTALA": "Conta Lá", "ALMALUS": "Alma Lusa",
-    "BOMSOM": "BOMSOM TV", "NEWSNOW": "NewsNow", "TCV": "TCV Internacional",
+    "BOMSOM": "BOMSOM TV", "SLBHD": "BTV1", "NEWSNOW": "NewsNow", "TCV": "TCV Internacional",
     "GLOB": "Globo", "REC HD": "Record", "MEZZO": "Mezzo", "MEZHD": "Mezzo Live",
     "ICOHD": "Stingray iConcerts", "FTVHD": "FTV", "DOGTVHD": "DOGTV",
     "ONETORO": "OneToro TV", "WSPORT": "W-Sport", "DIZI": "Dizi", "VINTV": "VinTV",
@@ -689,6 +743,9 @@ def fetch(url, headers=None, timeout=180):
             return data
         except Exception as e:  # noqa: BLE001
             log(f"  ! {url} (tentativa {attempt + 1}): {e}")
+            # 4xx (exceto 429) não muda ao repetir
+            if isinstance(e, urllib.error.HTTPError) and 400 <= e.code < 500 and e.code != 429:
+                break
     return None
 
 
@@ -948,12 +1005,173 @@ def load_epg_stream(src, data, cc, wanted_keys, start, end):
     return out
 
 
+def lisbon_time(s, after=None, tz=LISBON):
+    """Hora local sem fuso ("2026-12-09T21:00:00", por omissão de Lisboa) -> datetime com fuso.
+
+    Na hora que se repete quando muda para a hora de inverno, a segunda vez
+    (fold=1) é a que fica depois de `after`.
+    """
+    t = dt.datetime.fromisoformat(s.strip().replace(" ", "T")).replace(tzinfo=tz)
+    if after is not None and t <= after:
+        t2 = t.replace(fold=1)
+        if t2.utcoffset() != t.utcoffset() and t2 > after:
+            return t2
+    return t
+
+
+def xmltv_time(t):
+    """Hora XMLTV sempre em UTC ("20261209210000 +0000"): o TiviMate converte-a
+    para o fuso do dispositivo, esteja onde estiver."""
+    return t.astimezone(dt.timezone.utc).strftime("%Y%m%d%H%M%S +0000")
+
+
+EPISODE_RE = re.compile(r"\s*(?:T(\d+)\s*-\s*)?Ep\.\s*(\d+)\s*$")
+
+
+def make_programme(cid, start, stop, title, desc=None):
+    """<programme> XMLTV. "Título T2 - Ep. 5" -> título + episode-num "S2 E5"."""
+    p = ET.Element("programme", start=xmltv_time(start), stop=xmltv_time(stop), channel=cid)
+    title = html.unescape(title or "").strip() or "Sem título"
+    m = EPISODE_RE.search(title)
+    clean = title[:m.start()].rstrip(" -:") if m else title
+    ET.SubElement(p, "title", lang="pt").text = clean or title
+    if desc and desc.strip():
+        ET.SubElement(p, "desc", lang="pt").text = html.unescape(desc).strip()
+    if m and clean:
+        season, ep = m.groups()
+        ET.SubElement(p, "episode-num", system="onscreen").text = (f"S{season} " if season else "") + f"E{ep}"
+    return p
+
+
+def fetch_json(url, headers=None):
+    data = fetch(url, headers, timeout=40)
+    try:
+        return json.loads(data) if data else None
+    except ValueError:
+        log(f"  ! JSON inválido: {url}")
+        return None
+
+
+def official_days(start, end):
+    """Datas (hora de Portugal) a pedir às fontes oficiais: de ontem a +6 dias
+    (a MEO não tem mais do que isso e responde 400)."""
+    today = dt.datetime.now(LISBON).date()
+    d = min(start.astimezone(LISBON).date(), today) - dt.timedelta(days=1)
+    last = min(end.astimezone(LISBON).date(), today + dt.timedelta(days=6))
+    out = []
+    while d <= last:
+        out.append(d)
+        d += dt.timedelta(days=1)
+    return out
+
+
+def keep_window(progs, start, end):
+    return [p for p in progs if not (parse_time(p.get("stop")) < start or parse_time(p.get("start")) > end)]
+
+
+def load_meo(cc, wanted_keys, start, end, only=None):
+    """Grelha oficial da MEO: {key: (fonte, nome, [programmes])}."""
+    q = "userAgent=IPTV_OFR_GTV"
+    chans = fetch_json(f"{MEO_API}GetContentsForChannels?{q}", MEO_HEADERS)
+    chans = (chans or {}).get("Result") or []
+    targets = {}  # key -> (callLetter, nome)
+    foreign = MEO_FOREIGN.get(cc) if cc != "PT" else None
+    for c in chans:
+        cl = c.get("CallLetter")
+        if not cl or cl in MEO_SKIP or c.get("IsAdult") or (foreign is not None and cl not in foreign):
+            continue
+        names = (foreign[cl],) if foreign is not None else (MEO_CODES.get(cl), c.get("Title"))
+        for n in names:
+            key = norm(n or "", cc, aliases=False)
+            key = SOURCE_ALIASES.get(cc, {}).get(key, key)
+            # vários canais MEO com o mesmo nome ("Euronews" PT/EN/DE): fica o primeiro
+            if key in wanted_keys and key not in targets and (only is None or key in only):
+                targets[key] = (cl, names[0] or c["Title"])
+                break
+    days = official_days(start, end)
+    jobs = [(key, cl, d) for key, (cl, _) in targets.items() for d in days]
+
+    def get(job):
+        _, cl, d = job
+        url = f"{MEO_API}GetLiveChannelProgramsByDate?" + urllib.parse.urlencode(
+            {"callLetter": cl, "date": d.isoformat(), "userAgent": "IPTV_OFR_GTV"})
+        return (fetch_json(url, MEO_HEADERS) or {}).get("Result") or []
+
+    with ThreadPoolExecutor(8) as ex:
+        results = list(ex.map(get, jobs))
+    items = {}
+    for (key, _, _), res in zip(jobs, results):
+        items.setdefault(key, []).extend(res)
+    out = {}
+    for key, res in items.items():
+        cl, label = targets[key]
+        seen, progs = set(), []
+        for it in sorted(res, key=lambda i: i.get("StartDate") or ""):
+            if not it.get("StartDate") or not it.get("EndDate") or it["StartDate"] in seen:
+                continue  # cada dia da MEO começa às ~23h da véspera: repetidos
+            seen.add(it["StartDate"])
+            t0 = lisbon_time(it["StartDate"], progs[-1][1] if progs else None)
+            t1 = lisbon_time(it["EndDate"], t0)
+            if t1 > t0:
+                progs.append((t0, t1, it.get("Title"), it.get("Synopsis")))
+        progs = keep_window([make_programme(cl, *p) for p in progs], start, end)
+        if progs:
+            out[key] = ("meo", label, progs)
+    log(f"  {len(targets)} canais na MEO, {len(out)} com programação ({len(jobs)} pedidos)")
+    return out
+
+
+def load_rtp(cc, wanted_keys, start, end, only=None):
+    """Grelha oficial da RTP (rtp.pt): {key: (fonte, nome, [programmes])}."""
+    targets = {norm(n, cc, aliases=False): (code, n) for code, n in RTP_CHANNELS.items()}
+    targets = {k: v for k, v in targets.items() if k in wanted_keys and (only is None or k in only)}
+    days = official_days(start, end)
+    jobs = [(key, code, d) for key, (code, _) in targets.items() for d in days]
+
+    def get(job):
+        _, code, d = job
+        res = (fetch_json(RTP_API.format(code, d=d)) or {}).get("result") or {}
+        return [it for part in (res.values() if isinstance(res, dict) else res) for it in part]
+
+    with ThreadPoolExecutor(8) as ex:
+        results = list(ex.map(get, jobs))
+    items = {}
+    for (key, _, _), res in zip(jobs, results):
+        items.setdefault(key, []).extend(res)
+    out = {}
+    for key, res in items.items():
+        code, label = targets[key]
+        starts = []
+        for it in sorted(res, key=lambda i: i.get("date") or ""):
+            if it.get("date") and (not starts or it["date"] != starts[-1][0]):
+                starts.append((it["date"], it))
+        progs, prev = [], None
+        times = []
+        for s, it in starts:
+            prev = lisbon_time(s, prev, RTP_TZ.get(code, LISBON))
+            times.append((prev, it))
+        # o fim é o início do seguinte; o último (sem seguinte) fica de fora
+        for (t0, it), (t1, _) in zip(times, times[1:]):
+            if t1 > t0 and t1 - t0 <= dt.timedelta(hours=12):
+                progs.append(make_programme(f"rtp{code}", t0, t1, it.get("name"), it.get("description")))
+        progs = keep_window(progs, start, end)
+        if progs:
+            out[key] = ("rtp", label, progs)
+    log(f"  {len(targets)} canais RTP, {len(out)} com programação ({len(jobs)} pedidos)")
+    return out
+
+
 def load_epg_sources(cc, wanted_keys, start, end):
     """Devolve {key: [(fonte, nome_bonito, [programmes])]} para as chaves pedidas."""
     found = {}
     for src, url, kind, *only in COUNTRIES[cc]["epg"]:
         only = only[0] if only else None
         log(f"- EPG {cc} {src}: {url}")
+        if kind in ("meo", "rtp"):
+            loader = load_meo if kind == "meo" else load_rtp
+            for key, item in loader(cc, wanted_keys, start, end, only).items():
+                found.setdefault(key, []).append(item)
+            continue
         data = fetch(url)
         if not data:
             continue
@@ -972,16 +1190,18 @@ def load_epg_sources(cc, wanted_keys, start, end):
         chan_key = {}
         for ch in root.iter("channel"):
             cid = ch.get("id", "")
-            if kind == "meo":
-                label = MEO_CODES.get(re.sub(r"\.pt$", "", cid))
-                if not label:
-                    continue
-            else:
-                label = ch.findtext("display-name") or cid
+            label = ch.findtext("display-name") or cid
             key = norm(label, cc, aliases=False)
             key = SOURCE_ALIASES.get(cc, {}).get(key, key)
             if key in wanted_keys and (only is None or key in only):
                 chan_key[cid] = (key, label)
+        # A epgshare01 junta grelhas de vários sites: alguns canais aparecem duas
+        # vezes, uma com o nome terminado em espaço ("France 2 ") e as horas UTC
+        # marcadas como +0100, ou seja 1 h adiantadas. Havendo a versão com o nome
+        # limpo, a outra fica de fora.
+        clean = {k for k, label in chan_key.values() if label == label.strip()}
+        chan_key = {cid: (k, label) for cid, (k, label) in chan_key.items()
+                    if label == label.strip() or k not in clean}
         progs = {}
         for p in root.iter("programme"):
             cid = p.get("channel")
@@ -1006,13 +1226,13 @@ def shift_programme(p, hours):
     """Cópia do programa com início/fim deslocados (para canais "+1")."""
     q = copy.deepcopy(p)
     for attr in ("start", "stop"):
-        t = parse_time(q.get(attr)) + dt.timedelta(hours=hours)
-        q.set(attr, t.strftime("%Y%m%d%H%M%S %z"))
+        q.set(attr, xmltv_time(parse_time(q.get(attr)) + dt.timedelta(hours=hours)))
     return q
 
 
 def best_source(cands, now):
-    """Escolhe a fonte com mais programas futuros; em empate, a que vai mais longe.
+    """Escolhe a fonte oficial (RTP, MEO) se cobrir pelo menos OFFICIAL_MIN_DAYS;
+    senão a que tem mais programas futuros e, em empate, a que vai mais longe.
 
     Conta programas e não só a hora final: algumas fontes têm um único bloco
     "fictício" de vários dias (ex.: beIN SPORTS 1 na france3), que ganharia a
@@ -1023,6 +1243,11 @@ def best_source(cands, now):
         last = max(parse_time(p.get("stop")) for p in progs)
         future = sum(1 for p in progs if parse_time(p.get("stop")) > now)
         return (future, last)
+    for name in OFFICIAL_SOURCES:
+        for c in cands:
+            if c[0].split(" ")[0] == name and \
+                    max(parse_time(p.get("stop")) for p in c[2]) >= now + dt.timedelta(days=OFFICIAL_MIN_DAYS):
+                return c
     return max(cands, key=score)
 
 
@@ -1164,11 +1389,16 @@ def mirror_logo_us(url):
     return url
 
 
-def mirror_logo(url):
-    """Troca um link do imgur pela cópia em logos/imgur/, quando existe."""
+def mirror_logo(url, ext=True):
+    """Troca um link do imgur pela cópia em logos/imgur/, e um de outro servidor
+    pela cópia em logos/ext/, quando existem."""
     fname = re.sub(r"^https?://i\.imgur\.com/", "", url)
     if fname != url and os.path.isfile(os.path.join(IMGUR_DIR, fname)):
         return IMGUR_MIRROR.format(fname)
+    if ext and urllib.parse.urlparse(url).hostname not in ("raw.githubusercontent.com", None):
+        fname = ext_logo_name(url)
+        if os.path.isfile(os.path.join(EXT_DIR, fname)):
+            return EXT_MIRROR.format(urllib.parse.quote(fname))
     return url
 
 
@@ -1290,7 +1520,8 @@ def main():
             if url is None and brand and (cc, key) not in provider_logo:
                 url = US_BRAND_LOGOS[brand]
         if url:
-            logo_of[(cc, key)] = mirror_logo(url)
+            # EUA: as cópias ficam em logos/us/ext/ (mirror_logo_us)
+            logo_of[(cc, key)] = mirror_logo(url, ext=cc != "US")
             if cc == "US":
                 url = mirror_logo_us(logo_of[(cc, key)])
                 # nos EUA só logótipos do GitHub/repositório; sem cópia fica o do fornecedor
@@ -1308,7 +1539,7 @@ def main():
     if no_copy_us:
         log(f"- {len(no_copy_us)} logótipos dos EUA sem cópia em logos/us/ext/: {' '.join(no_copy_us)}")
     tv = ET.Element("tv", {"generator-info-name": "generate_epg.py",
-                           "source-info-name": "open-epg.com, epgshare01.online"})
+                           "source-info-name": "rtp.pt, meo.pt, open-epg.com, epgshare01.online"})
     # o ID vem do nome MEO quando existe, para não mudar de dia para dia
     meo_names = {norm(n, "PT", aliases=False): n for n in MEO_CODES.values()}
     chosen, programmes = {}, []
@@ -1331,7 +1562,10 @@ def main():
         for key in sorted(k for k in epg if k in keys):
             src, _, progs = best_source(epg[key], now)
             label = meo_names.get(key) if cc == "PT" else None
-            label = label or epg[key][0][1]
+            # o ID sai do nome na primeira fonte não oficial, como antes de haver
+            # fontes oficiais, para o tvg-id dos canais não mudar
+            label = label or next((c[1] for c in epg[key] if c[0].split(" ")[0] not in OFFICIAL_SOURCES),
+                                  epg[key][0][1])
             cid = make_id(label, cc)
             chosen[(cc, key)] = (cid, src)
             display = [pretty(label)]
@@ -1395,6 +1629,10 @@ def main():
         ET.SubElement(ch, "icon", src=logo_of[(cc, key)])
 
     for cid, progs in programmes:
+        # todas as fontes passam a UTC (+0000), convertidas do fuso que cada uma indica
+        for p in progs:
+            for attr in ("start", "stop"):
+                p.set(attr, xmltv_time(parse_time(p.get(attr))))
         for p in sorted(progs, key=lambda p: p.get("start")):
             p.set("channel", cid)
             for icon in p.findall("icon"):  # ícones de programa partidos (ex.: fonte NOS)
