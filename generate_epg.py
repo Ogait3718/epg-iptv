@@ -779,10 +779,10 @@ def log(msg):
     print(msg, flush=True)
 
 
-def fetch(url, headers=None, timeout=180):
+def fetch(url, headers=None, timeout=180, tries=3):
     h = dict(UA)
     h.update(headers or {})
-    for attempt in range(3):
+    for attempt in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout) as r:
                 data = r.read()
@@ -794,7 +794,7 @@ def fetch(url, headers=None, timeout=180):
             # 4xx (exceto 429) não muda ao repetir
             if isinstance(e, urllib.error.HTTPError) and 400 <= e.code < 500 and e.code != 429:
                 break
-            if isinstance(e, urllib.error.HTTPError) and e.code in (429, 503) and attempt < 2:
+            if isinstance(e, urllib.error.HTTPError) and e.code in (429, 503) and attempt < tries - 1:
                 time.sleep(5 * (attempt + 1))  # limite de pedidos: esperar antes de repetir
     return None
 
@@ -1211,8 +1211,8 @@ def load_rtp(cc, wanted_keys, start, end, only=None):
     return out
 
 
-def fetch_text(url, headers=None):
-    data = fetch(url, headers, timeout=20)
+def fetch_text(url, headers=None, tries=3):
+    data = fetch(url, headers, timeout=20, tries=tries)
     return data.decode("utf-8", "replace") if data else ""
 
 
@@ -1264,7 +1264,7 @@ def t7_day(slug, day, today):
     k = (day - today).days
     wd = WEEKDAYS_FR[day.weekday()]
     suffix = {-1: "/hier", 0: "", 1: "/demain"}.get(k, f"/{wd}" if k <= 7 else f"/{wd}-prochain")
-    page = fetch_text(f"{T7_SITE}/tv/chaines/{slug}{suffix}", FR_HEADERS)
+    page = fetch_text(f"{T7_SITE}/tv/chaines/{slug}{suffix}", FR_HEADERS, tries=1)
     if not page:
         return None  # pedido falhou (tenta-se outra vez no fim)
     active = first(r"class='xA active' data-href=\"[^\"]*\">([^<]*)<", page).lower()
@@ -1293,7 +1293,7 @@ def t7_day(slug, day, today):
 
 def tl_day(sid, day, today):
     """Grelha de um dia de calendário da Télé-Loisirs (das 00:00 às 24:00)."""
-    page = fetch_text(f"{TL_SITE}/programme/chaine/{day.isoformat()}/programme-{sid}.html", FR_HEADERS)
+    page = fetch_text(f"{TL_SITE}/programme/chaine/{day.isoformat()}/programme-{sid}.html", FR_HEADERS, tries=1)
     if not page:
         return None  # pedido falhou (tenta-se outra vez no fim)
     items = []
@@ -1349,8 +1349,15 @@ def load_fr_guide(src, kind, cc, wanted_keys, start, end, only=None, skip=()):
     jobs = [(key, sid, d) for key, (sid, _) in targets.items() for d in days]
     day_page = t7_day if kind == "t7" else tl_day
 
+    # orçamento de tempo por guia (o workflow tem um limite total): esgotado, as
+    # páginas que faltam ficam por pedir e esses canais usam as outras fontes
+    budget = t_start + (120 if kind == "t7" else 360)
+
+    def get(job):
+        return day_page(job[1], job[2], today) if time.monotonic() < budget else None
+
     with ThreadPoolExecutor(2 if kind == "t7" else 4) as ex:
-        results = list(ex.map(lambda j: day_page(j[1], j[2], today), jobs))
+        results = list(ex.map(get, jobs))
     def complete(items):
         """Com carga, a Télé-Loisirs às vezes manda só o princípio do dia: a página
         está completa se o último programa acaba perto da meia-noite (ou depois)."""
@@ -1367,7 +1374,7 @@ def load_fr_guide(src, kind, cc, wanted_keys, start, end, only=None, skip=()):
     failed = [i for i, r in enumerate(results) if not complete(r)]
     if failed:
         time.sleep(10)
-        deadline = time.monotonic() + 120  # o workflow tem 20 min no total
+        deadline = min(time.monotonic() + 120, budget + 60)
         for i in failed:
             if time.monotonic() > deadline:
                 break
