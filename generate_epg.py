@@ -112,6 +112,16 @@ ORANGE_CHANNELS = {
            4222: "Ligue 1+ 9", 4223: "Ligue 1+ 10"},
 }
 WEEKDAYS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+# Cache das grelhas francesas, gerada no Mac pelo atualizar_lista.sh (generate_epg.py
+# --fr-cache-out) e publicada num release do repositório: no GitHub a Télé-Loisirs
+# responde 503 a muitos pedidos (14 min) e a Orange recusa (HTTP 451, só serve
+# França/Europa). Com a cache recente o workflow não pede nada a esses sites; os
+# canais que lá não estiverem são pedidos aos sites, com o limite de tempo.
+FR_CACHE_URL = "https://github.com/Ogait3718/epg-iptv/releases/download/guias-fr/guias_fr.xml.gz"
+FR_CACHE_MAX_AGE = dt.timedelta(hours=48)
+# read: usar a cache; collect/tried: grelhas e canais pedidos, para gravar (--fr-cache-out);
+# skip: canais que o Mac já pediu sem resultado (não se voltam a pedir)
+FR_CACHE = {"read": True, "collect": None, "tried": set(), "skip": set()}
 # fontes oficiais (e os guias franceses) ganham às outras sempre que cobrem pelo menos estes dias
 OFFICIAL_SOURCES = ("rtp", "meo") + FR_GUIDES + ("orange",)
 OFFICIAL_MIN_DAYS = 2
@@ -177,6 +187,7 @@ COUNTRIES = {
         "logos_extra": ["international"],
         "epg": [
             ("meo", MEO_API, "meo"),
+            ("cache", FR_CACHE_URL, "cache"),
             ("teleloisirs", TL_SITE, "tl"),
             ("tele7jours", T7_SITE, "t7"),
             ("orange", ORANGE_API, "orange"),
@@ -1354,17 +1365,21 @@ def load_fr_guide(src, kind, cc, wanted_keys, start, end, only=None, skip=()):
     budget = t_start + (120 if kind == "t7" else 360)
 
     def get(job):
-        return day_page(job[1], job[2], today) if time.monotonic() < budget else None
+        if time.monotonic() >= budget:
+            return None
+        if kind == "t7":
+            time.sleep(1)  # a Télé 7 Jours (Cloudflare) responde 429 a rajadas
+        return day_page(job[1], job[2], today)
 
-    with ThreadPoolExecutor(2 if kind == "t7" else 4) as ex:
+    with ThreadPoolExecutor(1 if kind == "t7" else 4) as ex:
         results = list(ex.map(get, jobs))
     def complete(items):
         """Com carga, a Télé-Loisirs às vezes manda só o princípio do dia: a página
         está completa se o último programa acaba perto da meia-noite (ou depois)."""
+        if kind == "t7":
+            return items is not None  # vazia = canal que já não existe no site (redireciona)
         if not items:
             return False
-        if kind == "t7":
-            return True
         last = items[-1]
         ends = last["h"] * 60 + last["m"] + (last["dur"] or dt.timedelta()).total_seconds() / 60
         return ends >= 23 * 60 or any(b["h"] < a["h"] for a, b in zip(items, items[1:]))
@@ -1383,6 +1398,11 @@ def load_fr_guide(src, kind, cc, wanted_keys, start, end, only=None, skip=()):
                 results[i] = again
             time.sleep(0.5)
     lost = sum(not complete(r) for r in results)
+    # canais que responderam a todas as páginas (mesmo vazias): na cache, para não se repetirem
+    answered = {}
+    for (key, _, _), r in zip(jobs, results):
+        answered[key] = answered.get(key, True) and r is not None
+    FR_CACHE["tried"].update(k for k, ok in answered.items() if ok)
     pages = {}
     for (key, _, d), items in zip(jobs, results):
         pages.setdefault(key, []).append((d, items or []))
@@ -1433,6 +1453,7 @@ def load_orange(cc, wanted_keys, start, end, only=None, skip=()):
     if not targets:
         log("  nenhum canal pedido")
         return {}
+    FR_CACHE["tried"].update(k for k, _ in targets.values())
     d = start.astimezone(PARIS).date()
     days = []
     while d <= end.astimezone(PARIS).date():
@@ -1507,6 +1528,60 @@ def add_descriptions(progs, others):
     return n
 
 
+def load_fr_cache(url, wanted_keys, start, end):
+    """Lê a cache do Mac: {key: (fonte, nome, [programmes])}, ou {} se for antiga.
+    A variável de ambiente FR_CACHE pode indicar outro URL ou um ficheiro local."""
+    url = os.environ.get("FR_CACHE") or url
+    if os.path.isfile(url):
+        with open(url, "rb") as f:
+            data = gzip.decompress(f.read())
+    else:
+        data = fetch(url, timeout=60)
+    if not data:
+        return {}
+    try:
+        root = ET.parse(io.BytesIO(data)).getroot()
+        made = dt.datetime.fromisoformat(root.get("date"))
+    except (ET.ParseError, TypeError, ValueError) as e:
+        log(f"  ! cache inválida: {e}")
+        return {}
+    age = dt.datetime.now(dt.timezone.utc) - made
+    if age > FR_CACHE_MAX_AGE:
+        log(f"  cache de {made:%Y-%m-%d %H:%M} UTC, antiga demais: ignorada")
+        return {}
+    chans = {c.get("key"): (c.get("src"), c.get("label")) for c in root.iter("channel")}
+    FR_CACHE["skip"] = {t.get("key") for t in root.iter("tried")} - set(chans)
+    progs = {}
+    for p in root.iter("programme"):
+        progs.setdefault(p.get("channel"), []).append(p)
+    out = {}
+    for key, (src, label) in chans.items():
+        ps = keep_window(progs.get(key, []), start, end)
+        if key in wanted_keys and ps:
+            out[key] = (src, label, ps)
+    log(f"  cache de {made:%Y-%m-%d %H:%M} UTC: {len(chans)} canais, {len(out)} usados")
+    return out
+
+
+def write_fr_cache(path, items, tried=()):
+    """Grava as grelhas dos guias franceses ({key: (fonte, nome, progs)}) para o workflow,
+    e os canais pedidos sem resultado (<tried>), que o workflow não volta a pedir."""
+    tv = ET.Element("tv", date=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
+    for key in sorted(set(tried) - set(items)):
+        ET.SubElement(tv, "tried", key=key)
+    for key, (src, label, _) in sorted(items.items()):
+        ET.SubElement(tv, "channel", key=key, src=src, label=label)
+    for key, (_, _, progs) in sorted(items.items()):
+        for p in progs:
+            q = copy.deepcopy(p)
+            q.set("channel", key)
+            tv.append(q)
+    with gzip.open(path, "wb", compresslevel=9) as f:
+        f.write(b'<?xml version="1.0" encoding="UTF-8"?>\n')
+        f.write(ET.tostring(tv, encoding="utf-8"))
+    log(f"{path}: cache com {len(items)} canais franceses")
+
+
 def load_epg_sources(cc, wanted_keys, start, end):
     """Devolve {key: [(fonte, nome_bonito, [programmes])]} para as chaves pedidas."""
     found = {}
@@ -1518,11 +1593,21 @@ def load_epg_sources(cc, wanted_keys, start, end):
             for key, item in loader(cc, wanted_keys, start, end, only).items():
                 found.setdefault(key, []).append(item)
             continue
+        if kind == "cache":
+            if FR_CACHE["read"]:
+                for key, item in load_fr_cache(url, wanted_keys, start, end).items():
+                    found.setdefault(key, []).append(item)
+            else:
+                log("  ignorada (a gerar uma cache nova)")
+            continue
         if kind in ("t7", "tl", "orange"):
             # só os canais que ainda não têm grelha da MEO ou do outro guia
             skip = {k for k, cands in found.items() if any(c[0] in OFFICIAL_SOURCES for c in cands)}
+            skip |= FR_CACHE["skip"]
             loaded = load_orange(cc, wanted_keys, start, end, only, skip) if kind == "orange" else \
                 load_fr_guide(src, kind, cc, wanted_keys, start, end, only, skip)
+            if FR_CACHE["collect"] is not None:
+                FR_CACHE["collect"].update({k: copy.deepcopy(v) for k, v in loaded.items()})
             for key, item in loaded.items():
                 found.setdefault(key, []).append(item)
             continue
@@ -1820,6 +1905,9 @@ def main():
                          "corresponda a esta regex, ex.: --check 'beIN SPORTS.*FR'")
     ap.add_argument("--epg-url", default=os.environ.get("EPG_URL", ""),
                     help="URL pública do epg.xml, colocada em url-tvg no cabeçalho da lista")
+    ap.add_argument("--fr-cache-out", metavar="FICHEIRO",
+                    help="pede as grelhas francesas aos sites (sem usar a cache) e grava-as "
+                         "neste ficheiro .xml.gz, para o workflow (ver FR_CACHE_URL)")
     ap.add_argument("--sanitize", nargs=2, metavar=("ORIGEM", "DESTINO"),
                     help="só cria a cópia pública da lista (sem URLs nem credenciais) e sai")
     args = ap.parse_args()
@@ -1827,6 +1915,8 @@ def main():
         sanitize_m3u(*args.sanitize)
         return
     wanted = [c.strip().upper() for c in args.countries.split(",") if c.strip().upper() in COUNTRIES]
+    if args.fr_cache_out:
+        FR_CACHE.update(read=False, collect={})
 
     now = dt.datetime.now(dt.timezone.utc)
     start, end = now - dt.timedelta(hours=PAST_HOURS), now + dt.timedelta(days=DAYS)
@@ -2045,6 +2135,12 @@ def main():
             w.writerow(["pais", "grupo", "canal", "tvg-id", "fonte_epg", "logo_hd"])
             w.writerows(sorted(rows))
         log(f"{args.report}: relatório por canal")
+
+    if args.fr_cache_out:
+        if FR_CACHE["collect"]:
+            write_fr_cache(args.fr_cache_out, FR_CACHE["collect"], FR_CACHE["tried"])
+        else:
+            log(f"! {args.fr_cache_out}: nenhum guia francês respondeu, cache não gravada")
 
 
 if __name__ == "__main__":
