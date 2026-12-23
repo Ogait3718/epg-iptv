@@ -111,6 +111,13 @@ ORANGE_CHANNELS = {
            4214: "Ligue 1+ 5", 4219: "Ligue 1+ 6", 4220: "Ligue 1+ 7", 4221: "Ligue 1+ 8",
            4222: "Ligue 1+ 9", 4223: "Ligue 1+ 10"},
 }
+# xmltvfr.fr: ficheiro público diário com quase todos os canais franceses, Ligue 1+
+# incluídos. Responde também fora de França, por isso o workflow não depende do Mac;
+# os guias acima só são pedidos para os canais que ela não tem.
+XMLTVFR = "https://xmltvfr.fr/xmltv/xmltv_fr.xml.gz"
+# canais (chave norm) cuja grelha numa fonte está errada: o "Canal+ Séries" da
+# xmltvfr é quase todo uma cópia do Canal+ (com Premier League)
+SOURCE_SKIP = {"xmltvfr": {"canalmaisseries"}}
 WEEKDAYS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 # Cache das grelhas francesas, gerada no Mac pelo atualizar_lista.sh (generate_epg.py
 # --fr-cache-out) e publicada num release do repositório: no GitHub a Télé-Loisirs
@@ -123,7 +130,7 @@ FR_CACHE_MAX_AGE = dt.timedelta(hours=48)
 # skip: canais que o Mac já pediu sem resultado (não se voltam a pedir)
 FR_CACHE = {"read": True, "collect": None, "tried": set(), "skip": set()}
 # fontes oficiais (e os guias franceses) ganham às outras sempre que cobrem pelo menos estes dias
-OFFICIAL_SOURCES = ("rtp", "meo") + FR_GUIDES + ("orange",)
+OFFICIAL_SOURCES = ("rtp", "meo", "xmltvfr") + FR_GUIDES + ("orange",)
 OFFICIAL_MIN_DAYS = 2
 EPGSHARE = "https://epgshare01.online/epgshare01/epg_ripper_{}.xml.gz"
 
@@ -187,7 +194,7 @@ COUNTRIES = {
         "logos_extra": ["international"],
         "epg": [
             ("meo", MEO_API, "meo"),
-            ("cache", FR_CACHE_URL, "cache"),
+            ("xmltvfr", XMLTVFR, "names"),
             ("teleloisirs", TL_SITE, "tl"),
             ("tele7jours", T7_SITE, "t7"),
             ("orange", ORANGE_API, "orange"),
@@ -1632,7 +1639,8 @@ def load_epg_sources(cc, wanted_keys, start, end):
             label = ch.findtext("display-name") or cid
             key = norm(label, cc, aliases=False)
             key = SOURCE_ALIASES.get(cc, {}).get(key, key)
-            if key in wanted_keys and (only is None or key in only):
+            if key in wanted_keys and (only is None or key in only) \
+                    and key not in SOURCE_SKIP.get(src, ()):
                 chan_key[cid] = (key, label)
         # A epgshare01 junta grelhas de vários sites: alguns canais aparecem duas
         # vezes, uma com o nome terminado em espaço ("France 2 ") e as horas UTC
