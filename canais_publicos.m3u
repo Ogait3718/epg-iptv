@@ -1504,7 +1504,7 @@
 #EXTINF:-1 tvg-id="" tvg-name="Islam Channel BH ex-Yu" tvg-logo="1" group-title="BOSNA-Bosnia",Islam Channel BH ex-Yu
 #EXTINF:-1 tvg-id="" tvg-name="MTV Igman ex-Yu" tvg-logo="1" group-title="BOSNA-Bosnia",MTV Igman ex-Yu
 #EXTINF:-1 tvg-id="O Kanal ex-Yu" tvg-name="O Kanal HD ex-YU" tvg-logo="1" group-title="BOSNA-Bosnia",O Kanal HD ex-YU
-#EXTINF:-1 tvg-id="OBN ex-Yu" tvg-name="OBN ex-Yu" tvg-logo="1" group-title="BOSNA-Bosnia",OBN ex-Yu
+#EXTINF:-1 tvg-id="OBN ex-Yu" tvg-name="OBN HD ex-Yu" tvg-logo="1" group-title="BOSNA-Bosnia",OBN HD ex-Yu
 #EXTINF:-1 tvg-id="Pink BH ex-Yu" tvg-name="Pink BH ex-YU" tvg-logo="1" group-title="BOSNA-Bosnia",Pink BH ex-YU
 #EXTINF:-1 tvg-id="" tvg-name="Podrinje TV HD ex-YU" tvg-logo="1" group-title="BOSNA-Bosnia",Podrinje TV HD ex-YU
 #EXTINF:-1 tvg-id="RTRS ex-Yu" tvg-name="RTRS ex-Yu" tvg-logo="1" group-title="BOSNA-Bosnia",RTRS ex-Yu
@@ -2093,7 +2093,7 @@
 #EXTINF:-1 tvg-id="Sky Sports 2 UK" tvg-name="S Sports Cricket HD UK" tvg-logo="1" group-title="United Kingdom",S Sports Cricket HD UK
 #EXTINF:-1 tvg-id="Sky Sports 2 UK" tvg-name="Sky Sports Cricket UK" tvg-logo="1" group-title="United Kingdom",Sky Sports Cricket UK
 #EXTINF:-1 tvg-id="Sky Sports F1 UK" tvg-name="Sky Sports F1 HD UK" tvg-logo="1" group-title="United Kingdom",Sky Sports F1 HD UK
-#EXTINF:-1 tvg-id="Sky Sports F1 UK" tvg-name="S Sports F1 UK" tvg-logo="1" group-title="United Kingdom",S Sports F1 UK
+#EXTINF:-1 tvg-id="Sky Sports F1 UK" tvg-name="Sky Sports F1 UK" tvg-logo="1" group-title="United Kingdom",Sky Sports F1 UK
 #EXTINF:-1 tvg-id="Sky Sports Football HD UK" tvg-name="Sky Sports Football HD UK" tvg-logo="1" group-title="United Kingdom",Sky Sports Football HD UK
 #EXTINF:-1 tvg-id="Sky Sports Football HD UK" tvg-name="Sky Sports Football UK" tvg-logo="1" group-title="United Kingdom",Sky Sports Football UK
 #EXTINF:-1 tvg-id="Sky Sports 4 UK" tvg-name="Sky Sports Golf HD UK" tvg-logo="1" group-title="United Kingdom",Sky Sports Golf HD UK
@@ -2180,7 +2180,6 @@
 #EXTINF:-1 tvg-id="SSS Nature UK" tvg-name="Sky NATURE HD UK" tvg-logo="1" group-title="United Kingdom",Sky NATURE HD UK
 #EXTINF:-1 tvg-id="SSS Documentaries UK" tvg-name="Sky DOCUMENTARIES FHD UK" tvg-logo="1" group-title="United Kingdom",Sky DOCUMENTARIES FHD UK
 #EXTINF:-1 tvg-id="" tvg-name="========== UK Music ==========" tvg-logo="" group-title="United Kingdom",========== UK Music ==========
-#EXTINF:-1 tvg-id="MTV Music UK" tvg-name="MTV Music FR" tvg-logo="1" group-title="France",MTV Music FR
 #EXTINF:-1 tvg-id="Chart Show TV UK" tvg-name="Trace Urban UK" tvg-logo="1" group-title="United Kingdom",Trace Urban UK
 #EXTINF:-1 tvg-id="Kix UK" tvg-name="Pop UP UK" tvg-logo="1" group-title="United Kingdom",Pop UP UK
 #EXTINF:-1 tvg-id="MTV 90s UK" tvg-name="Rap 2K Music TV UK" tvg-logo="1" group-title="United Kingdom",Rap 2K Music TV UK
@@ -2322,6 +2321,7 @@
 #EXTINF:-1 tvg-id="" tvg-name="========== IT Radio ==========" tvg-logo="" group-title="Italia",========== IT Radio ==========
 #EXTINF:-1 tvg-id="" tvg-name="51 Radio TV IT" tvg-logo="1" group-title="Italia",51 Radio TV IT
 #EXTINF:-1 tvg-id="" tvg-name="Radio Capital TV IT" tvg-logo="1" group-title="Italia",Radio Capital TV IT
+#EXTINF:-1 tvg-id="MTV Music UK" tvg-name="MTV Music FR" tvg-logo="1" group-title="France",MTV Music FR
 #EXTINF:-1 tvg-id="" tvg-name="##########   France   ##########" tvg-logo="" group-title="France",##########   France   ##########
 #EXTINF:-1 tvg-id="" tvg-name="========== FR GÉNÉRALISTES & INFO (52) ==========" tvg-logo="" group-title="France",========== FR GÉNÉRALISTES & INFO (52) ==========
 #EXTINF:-1 tvg-id="TF1 FR" tvg-name="TF1 HD FR" tvg-logo="1" group-title="France",TF1 HD FR
@@ -6473,7 +6473,7 @@
 #EXTINF:-1 tvg-id="Nat Geo Wild DK" tvg-name="NAT GEO WILD FHD DK" tvg-logo="1" group-title="Denmark",NAT GEO WILD FHD DK
 #EXTINF:-1 tvg-id="Animal Planet DK" tvg-name="Animal Planet HD DK" tvg-logo="1" group-title="Denmark",Animal Planet HD DK
 #EXTINF:-1 tvg-id="Animal Planet DK" tvg-name="Animal Planet FHD DK" tvg-logo="1" group-title="Denmark",Animal Planet FHD DK
-#EXTINF:-1 tvg-id="" tvg-name="History FHD DK [Multi-Sub]" tvg-logo="1" group-title="Denmark",History FHD DK [Multi-Sub]
+#EXTINF:-1 tvg-id="" tvg-name="History FHD DK" tvg-logo="1" group-title="Denmark",History FHD DK
 #EXTINF:-1 tvg-id="" tvg-name="H2 HD DK" tvg-logo="1" group-title="Denmark",H2 HD DK
 #EXTINF:-1 tvg-id="" tvg-name="BBC Nordic HD DK" tvg-logo="1" group-title="Denmark",BBC Nordic HD DK
 #EXTINF:-1 tvg-id="" tvg-name="E! Entertainment US HD DK" tvg-logo="1" group-title="Denmark",E! Entertainment US HD DK
@@ -6518,7 +6518,7 @@
 #EXTINF:-1 tvg-id="" tvg-name="##########   Norway   ##########" tvg-logo="" group-title="Norway",##########   Norway   ##########
 #EXTINF:-1 tvg-id="" tvg-name="========== NO General ==========" tvg-logo="" group-title="Norway",========== NO General ==========
 #EXTINF:-1 tvg-id="" tvg-name="TV2 Direkte NO" tvg-logo="1" group-title="Norway",TV2 Direkte NO
-#EXTINF:-1 tvg-id="" tvg-name="TV2 Play NO" tvg-logo="" group-title="Norway",TV2 Play NO
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 1 NO VIP" tvg-logo="1" group-title="TV2 Play NO VIP",TV2 Play 1 NO VIP
 #EXTINF:-1 tvg-id="NRK Super NO" tvg-name="NRK Super NO" tvg-logo="1" group-title="Norway",NRK Super NO
 #EXTINF:-1 tvg-id="NRK1 NO" tvg-name="NRK 1 NO" tvg-logo="1" group-title="Norway",NRK 1 NO
 #EXTINF:-1 tvg-id="NRK2 NO" tvg-name="NRK 2 NO" tvg-logo="1" group-title="Norway",NRK 2 NO
@@ -8917,6 +8917,48 @@
 #EXTINF:-1 tvg-id="" tvg-name="Magenta Sport 18 HD [Local] DE" tvg-logo="1" group-title="Germany",Magenta Sport 18 HD [Local] DE
 #EXTINF:-1 tvg-id="" tvg-name="Magenta Sport 19 HD [Local] DE" tvg-logo="1" group-title="Germany",Magenta Sport 19 HD [Local] DE
 #EXTINF:-1 tvg-id="" tvg-name="Magenta Sport 20 HD [Local] DE" tvg-logo="1" group-title="Germany",Magenta Sport 20 HD [Local] DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event Info DE" tvg-logo="" group-title="Germany",Discovery+ Event Info DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 1 DE" tvg-logo="" group-title="Germany",Discovery+ Event 1 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 2 DE" tvg-logo="" group-title="Germany",Discovery+ Event 2 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 3 DE" tvg-logo="" group-title="Germany",Discovery+ Event 3 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 4 DE" tvg-logo="" group-title="Germany",Discovery+ Event 4 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 5 DE" tvg-logo="" group-title="Germany",Discovery+ Event 5 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 6 DE" tvg-logo="" group-title="Germany",Discovery+ Event 6 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 7 DE" tvg-logo="" group-title="Germany",Discovery+ Event 7 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 8 DE" tvg-logo="" group-title="Germany",Discovery+ Event 8 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 9 DE" tvg-logo="" group-title="Germany",Discovery+ Event 9 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 10 DE" tvg-logo="" group-title="Germany",Discovery+ Event 10 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 11 DE" tvg-logo="" group-title="Germany",Discovery+ Event 11 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 12 DE" tvg-logo="" group-title="Germany",Discovery+ Event 12 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 14 DE" tvg-logo="" group-title="Germany",Discovery+ Event 14 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 15 DE" tvg-logo="" group-title="Germany",Discovery+ Event 15 DE
+#EXTINF:-1 tvg-id="" tvg-name="Discovery+ Event 13 DE" tvg-logo="" group-title="Germany",Discovery+ Event 13 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event Info DE" tvg-logo="" group-title="Germany",HBO MAX Event Info DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 1 DE" tvg-logo="" group-title="Germany",HBO MAX Event 1 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 2 DE" tvg-logo="" group-title="Germany",HBO MAX Event 2 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 3 DE" tvg-logo="" group-title="Germany",HBO MAX Event 3 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 4 DE" tvg-logo="" group-title="Germany",HBO MAX Event 4 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 5 DE" tvg-logo="" group-title="Germany",HBO MAX Event 5 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 6 DE" tvg-logo="" group-title="Germany",HBO MAX Event 6 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 7 DE" tvg-logo="" group-title="Germany",HBO MAX Event 7 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 8 DE" tvg-logo="" group-title="Germany",HBO MAX Event 8 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 9 DE" tvg-logo="" group-title="Germany",HBO MAX Event 9 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 10 DE" tvg-logo="" group-title="Germany",HBO MAX Event 10 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 11 DE" tvg-logo="" group-title="Germany",HBO MAX Event 11 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 12 DE" tvg-logo="" group-title="Germany",HBO MAX Event 12 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 13 DE" tvg-logo="" group-title="Germany",HBO MAX Event 13 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 14 DE" tvg-logo="" group-title="Germany",HBO MAX Event 14 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 15 DE" tvg-logo="" group-title="Germany",HBO MAX Event 15 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 16 DE" tvg-logo="" group-title="Germany",HBO MAX Event 16 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 17 DE" tvg-logo="" group-title="Germany",HBO MAX Event 17 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 18 DE" tvg-logo="" group-title="Germany",HBO MAX Event 18 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 19 DE" tvg-logo="" group-title="Germany",HBO MAX Event 19 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 20 DE" tvg-logo="" group-title="Germany",HBO MAX Event 20 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 21 DE" tvg-logo="" group-title="Germany",HBO MAX Event 21 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 22 DE" tvg-logo="" group-title="Germany",HBO MAX Event 22 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 23 DE" tvg-logo="" group-title="Germany",HBO MAX Event 23 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 24 DE" tvg-logo="" group-title="Germany",HBO MAX Event 24 DE
+#EXTINF:-1 tvg-id="" tvg-name="HBO MAX Event 25 DE" tvg-logo="" group-title="Germany",HBO MAX Event 25 DE
 #EXTINF:-1 tvg-id="" tvg-name="========== DE FILME & SERIEN (100) ==========" tvg-logo="" group-title="Germany",========== DE FILME & SERIEN (100) ==========
 #EXTINF:-1 tvg-id="SSS Cinema Premieren HD DE" tvg-name="Sky Cinema Premieren FHD DE" tvg-logo="1" group-title="Germany",Sky Cinema Premieren FHD DE
 #EXTINF:-1 tvg-id="" tvg-name="Sky PREMIEREN HD HEVC DE" tvg-logo="1" group-title="Germany HEVC",Sky PREMIEREN HD HEVC DE
@@ -8992,7 +9034,7 @@
 #EXTINF:-1 tvg-id="SPORT1 DE" tvg-name="Spiegel TV Wissen FHD DE" tvg-logo="1" group-title="Germany",Spiegel TV Wissen FHD DE
 #EXTINF:-1 tvg-id="Bibel TV HD DE" tvg-name="Bild Docu FHD DE" tvg-logo="" group-title="Germany",Bild Docu FHD DE
 #EXTINF:-1 tvg-id="SSS Documentaries HD DE" tvg-name="S Dokumentaries FHD DE" tvg-logo="" group-title="Germany",S Dokumentaries FHD DE
-#EXTINF:-1 tvg-id="SSS Nature HD DE" tvg-name="S Nature FHD DE" tvg-logo="" group-title="Germany",S Nature FHD DE
+#EXTINF:-1 tvg-id="SSS Nature HD DE" tvg-name="Sky Nature FHD DE" tvg-logo="" group-title="Germany",Sky Nature FHD DE
 #EXTINF:-1 tvg-id="Bergblick DE" tvg-name="Bergblick DE" tvg-logo="1" group-title="Germany",Bergblick DE
 #EXTINF:-1 tvg-id="" tvg-name="========== DE MUSIK (22) ==========" tvg-logo="" group-title="Germany",========== DE MUSIK (22) ==========
 #EXTINF:-1 tvg-id="Deluxe Music DE" tvg-name="Deluxe Music FHD DE" tvg-logo="1" group-title="Germany",Deluxe Music FHD DE
@@ -9191,6 +9233,251 @@
 #EXTINF:-1 tvg-id="" tvg-name="Young Sheldon HD 24/7 VIP DE" tvg-logo="" group-title="24-7 Germany",Young Sheldon HD 24/7 VIP DE
 #EXTINF:-1 tvg-id="" tvg-name="Z Nation HD 24/7 VIP DE" tvg-logo="" group-title="24-7 Germany",Z Nation HD 24/7 VIP DE
 #EXTINF:-1 tvg-id="" tvg-name="Zoo HD 24/7 VIP DE" tvg-logo="" group-title="24-7 Germany",Zoo HD 24/7 VIP DE
+#EXTINF:-1 tvg-id="" tvg-name="Kom?die 1 FHD DE" tvg-logo="" group-title="Germany",Kom?die 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kom?die 2 FHD DE" tvg-logo="" group-title="Germany",Kom?die 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kom?die 3 FHD DE" tvg-logo="" group-title="Germany",Kom?die 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Zur?ck in die Zukunft FHD DE" tvg-logo="" group-title="Germany",Zur?ck in die Zukunft FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kr?ger & Gottschalk FHD DE" tvg-logo="" group-title="Germany",Kr?ger & Gottschalk FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Louis de Fun?s FHD DE" tvg-logo="" group-title="Germany",Louis de Fun?s FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Matthias Schweigh?fer FHD DE" tvg-logo="" group-title="Germany",Matthias Schweigh?fer FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="H?r Mal Wer Da H?mmert FHD DE" tvg-logo="" group-title="Germany",H?r Mal Wer Da H?mmert FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Bestbewertete Filme FHD DE" tvg-logo="" group-title="Germany",Bestbewertete Filme FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="80er-Kino FHD DE" tvg-logo="" group-title="Germany",80er-Kino FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="90er-Kino FHD DE" tvg-logo="" group-title="Germany",90er-Kino FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="2000er-Kino FHD DE" tvg-logo="" group-title="Germany",2000er-Kino FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Abenteuer 1 FHD DE" tvg-logo="" group-title="Germany",Abenteuer 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Abenteuer 2 FHD DE" tvg-logo="" group-title="Germany",Abenteuer 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Abenteuer 3 FHD DE" tvg-logo="" group-title="Germany",Abenteuer 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Action 1 FHD DE" tvg-logo="" group-title="Germany",Action 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Action 2 FHD DE" tvg-logo="" group-title="Germany",Action 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Action 3 FHD DE" tvg-logo="" group-title="Germany",Action 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Animation 1 FHD DE" tvg-logo="" group-title="Germany",Animation 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Animation 2 FHD DE" tvg-logo="" group-title="Germany",Animation 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Animation 3 FHD DE" tvg-logo="" group-title="Germany",Animation 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Dokumentarfilm 1 FHD DE" tvg-logo="" group-title="Germany",Dokumentarfilm 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Dokumentarfilm 2 FHD DE" tvg-logo="" group-title="Germany",Dokumentarfilm 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Drama 1 FHD DE" tvg-logo="" group-title="Germany",Drama 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Drama 2 FHD DE" tvg-logo="" group-title="Germany",Drama 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Drama 3 FHD DE" tvg-logo="" group-title="Germany",Drama 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Familie 1 FHD DE" tvg-logo="" group-title="Germany",Familie 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Familie 2 FHD DE" tvg-logo="" group-title="Germany",Familie 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Familie 3 FHD DE" tvg-logo="" group-title="Germany",Familie 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Fantasy 1 FHD DE" tvg-logo="" group-title="Germany",Fantasy 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Fantasy 2 FHD DE" tvg-logo="" group-title="Germany",Fantasy 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Fantasy 3 FHD DE" tvg-logo="" group-title="Germany",Fantasy 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Historie 1 FHD DE" tvg-logo="" group-title="Germany",Historie 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Historie 2 FHD DE" tvg-logo="" group-title="Germany",Historie 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Historie 3 FHD DE" tvg-logo="" group-title="Germany",Historie 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Horror 1 FHD DE" tvg-logo="" group-title="Germany",Horror 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Horror 2 FHD DE" tvg-logo="" group-title="Germany",Horror 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Horror 3 FHD DE" tvg-logo="" group-title="Germany",Horror 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kom?die 1 FHD DE" tvg-logo="" group-title="Germany",Kom?die 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kom?die 2 FHD DE" tvg-logo="" group-title="Germany",Kom?die 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kom?die 3 FHD DE" tvg-logo="" group-title="Germany",Kom?die 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kriegsfilm 1 FHD DE" tvg-logo="" group-title="Germany",Kriegsfilm 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kriegsfilm 2 FHD DE" tvg-logo="" group-title="Germany",Kriegsfilm 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kriegsfilm 3 FHD DE" tvg-logo="" group-title="Germany",Kriegsfilm 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Krimi 1 FHD DE" tvg-logo="" group-title="Germany",Krimi 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Krimi 2 FHD DE" tvg-logo="" group-title="Germany",Krimi 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Krimi 3 FHD DE" tvg-logo="" group-title="Germany",Krimi 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Liebesfilm 1 FHD DE" tvg-logo="" group-title="Germany",Liebesfilm 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Liebesfilm 2 FHD DE" tvg-logo="" group-title="Germany",Liebesfilm 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Liebesfilm 3 FHD DE" tvg-logo="" group-title="Germany",Liebesfilm 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Musik 1 FHD DE" tvg-logo="" group-title="Germany",Musik 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Musik 2 FHD DE" tvg-logo="" group-title="Germany",Musik 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Musik 3 FHD DE" tvg-logo="" group-title="Germany",Musik 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Mystery 1 FHD DE" tvg-logo="" group-title="Germany",Mystery 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Mystery 2 FHD DE" tvg-logo="" group-title="Germany",Mystery 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Mystery 3 FHD DE" tvg-logo="" group-title="Germany",Mystery 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Science Fiction 1 FHD DE" tvg-logo="" group-title="Germany",Science Fiction 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Science Fiction 2 FHD DE" tvg-logo="" group-title="Germany",Science Fiction 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Science Fiction 3 FHD DE" tvg-logo="" group-title="Germany",Science Fiction 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Thriller 1 FHD DE" tvg-logo="" group-title="Germany",Thriller 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Thriller 2 FHD DE" tvg-logo="" group-title="Germany",Thriller 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Thriller 3 FHD DE" tvg-logo="" group-title="Germany",Thriller 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="TV-Film 1 FHD DE" tvg-logo="" group-title="Germany",TV-Film 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="TV-Film 2 FHD DE" tvg-logo="" group-title="Germany",TV-Film 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Weihnachten FHD DE" tvg-logo="" group-title="Germany",Weihnachten FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Western Klassiker FHD DE" tvg-logo="" group-title="Germany",Western Klassiker FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Western Modern FHD DE" tvg-logo="" group-title="Germany",Western Modern FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Western 3 FHD DE" tvg-logo="" group-title="Germany",Western 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Alien FHD DE" tvg-logo="" group-title="Germany",Alien FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Bourne FHD DE" tvg-logo="" group-title="Germany",Bourne FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Cars FHD DE" tvg-logo="" group-title="Germany",Cars FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Conjuring FHD DE" tvg-logo="" group-title="Germany",Conjuring FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="DC Universe Movies FHD DE" tvg-logo="" group-title="Germany",DC Universe Movies FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Der Herr der Ringe FHD DE" tvg-logo="" group-title="Germany",Der Herr der Ringe FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Der Hobbit FHD DE" tvg-logo="" group-title="Germany",Der Hobbit FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Der Pate FHD DE" tvg-logo="" group-title="Germany",Der Pate FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Die Tribute von Panem FHD DE" tvg-logo="" group-title="Germany",Die Tribute von Panem FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Fast & Furious FHD DE" tvg-logo="" group-title="Germany",Fast & Furious FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Fluch der Karibik FHD DE" tvg-logo="" group-title="Germany",Fluch der Karibik FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Harry Potter FHD DE" tvg-logo="" group-title="Germany",Harry Potter FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Ice Age FHD DE" tvg-logo="" group-title="Germany",Ice Age FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Ich - Einfach unverbesserlich FHD DE" tvg-logo="" group-title="Germany",Ich - Einfach unverbesserlich FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Indiana Jones FHD DE" tvg-logo="" group-title="Germany",Indiana Jones FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="James Bond 007 FHD DE" tvg-logo="" group-title="Germany",James Bond 007 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="John Wick FHD DE" tvg-logo="" group-title="Germany",John Wick FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jurassic Park FHD DE" tvg-logo="" group-title="Germany",Jurassic Park FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kung Fu Panda FHD DE" tvg-logo="" group-title="Germany",Kung Fu Panda FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Mad Max FHD DE" tvg-logo="" group-title="Germany",Mad Max FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Marvel 1 FHD DE" tvg-logo="" group-title="Germany",Marvel 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Marvel 2 FHD DE" tvg-logo="" group-title="Germany",Marvel 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Marvel 3 FHD DE" tvg-logo="" group-title="Germany",Marvel 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Matrix FHD DE" tvg-logo="" group-title="Germany",Matrix FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Mission: Impossible FHD DE" tvg-logo="" group-title="Germany",Mission: Impossible FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Rambo FHD DE" tvg-logo="" group-title="Germany",Rambo FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Rocky FHD DE" tvg-logo="" group-title="Germany",Rocky FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Scream FHD DE" tvg-logo="" group-title="Germany",Scream FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Shrek FHD DE" tvg-logo="" group-title="Germany",Shrek FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Star Wars FHD DE" tvg-logo="" group-title="Germany",Star Wars FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Stirb langsam FHD DE" tvg-logo="" group-title="Germany",Stirb langsam FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Terminator FHD DE" tvg-logo="" group-title="Germany",Terminator FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Toy Story FHD DE" tvg-logo="" group-title="Germany",Toy Story FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Transformers FHD DE" tvg-logo="" group-title="Germany",Transformers FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Twilight FHD DE" tvg-logo="" group-title="Germany",Twilight FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Zur?ck in die Zukunft FHD DE" tvg-logo="" group-title="Germany",Zur?ck in die Zukunft FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Adam Sandler 1 FHD DE" tvg-logo="" group-title="Germany",Adam Sandler 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Adam Sandler 2 FHD DE" tvg-logo="" group-title="Germany",Adam Sandler 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Adam Sandler 3 FHD DE" tvg-logo="" group-title="Germany",Adam Sandler 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Adriano Celentano FHD DE" tvg-logo="" group-title="Germany",Adriano Celentano FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Al Pacino 1 FHD DE" tvg-logo="" group-title="Germany",Al Pacino 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Al Pacino 2 FHD DE" tvg-logo="" group-title="Germany",Al Pacino 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Angelina Jolie FHD DE" tvg-logo="" group-title="Germany",Angelina Jolie FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Anne Hathaway FHD DE" tvg-logo="" group-title="Germany",Anne Hathaway FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Anthony Hopkins FHD DE" tvg-logo="" group-title="Germany",Anthony Hopkins FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Arnold Schwarzenegger FHD DE" tvg-logo="" group-title="Germany",Arnold Schwarzenegger FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Arnold Schwarzenegger 2 FHD DE" tvg-logo="" group-title="Germany",Arnold Schwarzenegger 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Arnold Schwarzenegger 3 FHD DE" tvg-logo="" group-title="Germany",Arnold Schwarzenegger 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Ben Affleck 1 FHD DE" tvg-logo="" group-title="Germany",Ben Affleck 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Ben Affleck 2 FHD DE" tvg-logo="" group-title="Germany",Ben Affleck 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Brad Pitt FHD DE" tvg-logo="" group-title="Germany",Brad Pitt FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Bradley Cooper FHD DE" tvg-logo="" group-title="Germany",Bradley Cooper FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Bruce Lee FHD DE" tvg-logo="" group-title="Germany",Bruce Lee FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Bruce Willis FHD DE" tvg-logo="" group-title="Germany",Bruce Willis FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Bud Spencer 1 FHD DE" tvg-logo="" group-title="Germany",Bud Spencer 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Bud Spencer 2 FHD DE" tvg-logo="" group-title="Germany",Bud Spencer 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Bud Spencer 3 FHD DE" tvg-logo="" group-title="Germany",Bud Spencer 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Cameron Diaz FHD DE" tvg-logo="" group-title="Germany",Cameron Diaz FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Cate Blanchett FHD DE" tvg-logo="" group-title="Germany",Cate Blanchett FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Charlize Theron FHD DE" tvg-logo="" group-title="Germany",Charlize Theron FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Chris Hemsworth FHD DE" tvg-logo="" group-title="Germany",Chris Hemsworth FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Christian Bale FHD DE" tvg-logo="" group-title="Germany",Christian Bale FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Clint Eastwood FHD DE" tvg-logo="" group-title="Germany",Clint Eastwood FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Cuba Gooding Jr. FHD DE" tvg-logo="" group-title="Germany",Cuba Gooding Jr. FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Dave Bautista FHD DE" tvg-logo="" group-title="Germany",Dave Bautista FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Denzel Washington 1 FHD DE" tvg-logo="" group-title="Germany",Denzel Washington 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Denzel Washington 2 FHD DE" tvg-logo="" group-title="Germany",Denzel Washington 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Denzel Washington 3 FHD DE" tvg-logo="" group-title="Germany",Denzel Washington 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Dick und Doof FHD DE" tvg-logo="" group-title="Germany",Dick und Doof FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Dustin Hoffman FHD DE" tvg-logo="" group-title="Germany",Dustin Hoffman FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Dwayne Johnson 1 FHD DE" tvg-logo="" group-title="Germany",Dwayne Johnson 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Dwayne Johnson 2 FHD DE" tvg-logo="" group-title="Germany",Dwayne Johnson 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Dwayne Johnson 3 FHD DE" tvg-logo="" group-title="Germany",Dwayne Johnson 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Eddie Murphy 1 FHD DE" tvg-logo="" group-title="Germany",Eddie Murphy 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Eddie Murphy 2 FHD DE" tvg-logo="" group-title="Germany",Eddie Murphy 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Edward Norton FHD DE" tvg-logo="" group-title="Germany",Edward Norton FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Emily Blunt 1 FHD DE" tvg-logo="" group-title="Germany",Emily Blunt 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Emily Blunt 2 FHD DE" tvg-logo="" group-title="Germany",Emily Blunt 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Emma Stone FHD DE" tvg-logo="" group-title="Germany",Emma Stone FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Gary Oldman FHD DE" tvg-logo="" group-title="Germany",Gary Oldman FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="George Clooney FHD DE" tvg-logo="" group-title="Germany",George Clooney FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Gerard Butler FHD DE" tvg-logo="" group-title="Germany",Gerard Butler FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Harrison Ford 1 FHD DE" tvg-logo="" group-title="Germany",Harrison Ford 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Harrison Ford 2 FHD DE" tvg-logo="" group-title="Germany",Harrison Ford 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Hugh Jackman FHD DE" tvg-logo="" group-title="Germany",Hugh Jackman FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jack Nicholson FHD DE" tvg-logo="" group-title="Germany",Jack Nicholson FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jackie Chan 1 FHD DE" tvg-logo="" group-title="Germany",Jackie Chan 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jackie Chan 2 FHD DE" tvg-logo="" group-title="Germany",Jackie Chan 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jake Gyllenhaal FHD DE" tvg-logo="" group-title="Germany",Jake Gyllenhaal FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jason Momoa FHD DE" tvg-logo="" group-title="Germany",Jason Momoa FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jason Statham 1 FHD DE" tvg-logo="" group-title="Germany",Jason Statham 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jason Statham 2 FHD DE" tvg-logo="" group-title="Germany",Jason Statham 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jason Statham 3 FHD DE" tvg-logo="" group-title="Germany",Jason Statham 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jean Reno FHD DE" tvg-logo="" group-title="Germany",Jean Reno FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jean-Claude Van Damme 1 FHD DE" tvg-logo="" group-title="Germany",Jean-Claude Van Damme 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jean-Claude Van Damme 2 FHD DE" tvg-logo="" group-title="Germany",Jean-Claude Van Damme 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jennifer Aniston FHD DE" tvg-logo="" group-title="Germany",Jennifer Aniston FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jennifer Lawrence FHD DE" tvg-logo="" group-title="Germany",Jennifer Lawrence FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jennifer Lopez FHD DE" tvg-logo="" group-title="Germany",Jennifer Lopez FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jet Li 1 FHD DE" tvg-logo="" group-title="Germany",Jet Li 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jet Li 2 FHD DE" tvg-logo="" group-title="Germany",Jet Li 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Jim Carrey FHD DE" tvg-logo="" group-title="Germany",Jim Carrey FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Joaquin Phoenix FHD DE" tvg-logo="" group-title="Germany",Joaquin Phoenix FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Johnny Depp 1 FHD DE" tvg-logo="" group-title="Germany",Johnny Depp 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Johnny Depp 2 FHD DE" tvg-logo="" group-title="Germany",Johnny Depp 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Julia Roberts FHD DE" tvg-logo="" group-title="Germany",Julia Roberts FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Keanu Reeves FHD DE" tvg-logo="" group-title="Germany",Keanu Reeves FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kevin Costner FHD DE" tvg-logo="" group-title="Germany",Kevin Costner FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kevin Hart FHD DE" tvg-logo="" group-title="Germany",Kevin Hart FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Kr?ger & Gottschalk FHD DE" tvg-logo="" group-title="Germany",Kr?ger & Gottschalk FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Leonardo DiCaprio 1 FHD DE" tvg-logo="" group-title="Germany",Leonardo DiCaprio 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Leonardo DiCaprio 2 FHD DE" tvg-logo="" group-title="Germany",Leonardo DiCaprio 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Liam Neeson FHD DE" tvg-logo="" group-title="Germany",Liam Neeson FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Louis de Fun?s FHD DE" tvg-logo="" group-title="Germany",Louis de Fun?s FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Margot Robbie FHD DE" tvg-logo="" group-title="Germany",Margot Robbie FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Mark Wahlberg FHD DE" tvg-logo="" group-title="Germany",Mark Wahlberg FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Matt Damon FHD DE" tvg-logo="" group-title="Germany",Matt Damon FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Matthias Schweigh?fer FHD DE" tvg-logo="" group-title="Germany",Matthias Schweigh?fer FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Mel Gibson 1 FHD DE" tvg-logo="" group-title="Germany",Mel Gibson 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Mel Gibson 2 FHD DE" tvg-logo="" group-title="Germany",Mel Gibson 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Meryl Streep FHD DE" tvg-logo="" group-title="Germany",Meryl Streep FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Michael Caine FHD DE" tvg-logo="" group-title="Germany",Michael Caine FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Morgan Freeman FHD DE" tvg-logo="" group-title="Germany",Morgan Freeman FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Natalie Portman FHD DE" tvg-logo="" group-title="Germany",Natalie Portman FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Nicolas Cage FHD DE" tvg-logo="" group-title="Germany",Nicolas Cage FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Nicole Kidman FHD DE" tvg-logo="" group-title="Germany",Nicole Kidman FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Pierre Richard FHD DE" tvg-logo="" group-title="Germany",Pierre Richard FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Robert De Niro FHD DE" tvg-logo="" group-title="Germany",Robert De Niro FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Robert Downey Jr. FHD DE" tvg-logo="" group-title="Germany",Robert Downey Jr. FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Robin Williams FHD DE" tvg-logo="" group-title="Germany",Robin Williams FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Rowan Atkinson FHD DE" tvg-logo="" group-title="Germany",Rowan Atkinson FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Russell Crowe FHD DE" tvg-logo="" group-title="Germany",Russell Crowe FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Ryan Gosling FHD DE" tvg-logo="" group-title="Germany",Ryan Gosling FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Ryan Reynolds FHD DE" tvg-logo="" group-title="Germany",Ryan Reynolds FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Samuel L. Jackson 1 FHD DE" tvg-logo="" group-title="Germany",Samuel L. Jackson 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Samuel L. Jackson 2 FHD DE" tvg-logo="" group-title="Germany",Samuel L. Jackson 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Sandra Bullock FHD DE" tvg-logo="" group-title="Germany",Sandra Bullock FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Scarlett Johansson FHD DE" tvg-logo="" group-title="Germany",Scarlett Johansson FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Sean Connery FHD DE" tvg-logo="" group-title="Germany",Sean Connery FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Steven Seagal FHD DE" tvg-logo="" group-title="Germany",Steven Seagal FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Sylvester Stallone 1 FHD DE" tvg-logo="" group-title="Germany",Sylvester Stallone 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Sylvester Stallone 2 FHD DE" tvg-logo="" group-title="Germany",Sylvester Stallone 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Terence Hill FHD DE" tvg-logo="" group-title="Germany",Terence Hill FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Til Schweiger FHD DE" tvg-logo="" group-title="Germany",Til Schweiger FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Tom Cruise 1 FHD DE" tvg-logo="" group-title="Germany",Tom Cruise 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Tom Cruise 2 FHD DE" tvg-logo="" group-title="Germany",Tom Cruise 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Tom Cruise 3 FHD DE" tvg-logo="" group-title="Germany",Tom Cruise 3 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Tom Hanks 1 FHD DE" tvg-logo="" group-title="Germany",Tom Hanks 1 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Tom Hanks 2 FHD DE" tvg-logo="" group-title="Germany",Tom Hanks 2 FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Tom Hardy FHD DE" tvg-logo="" group-title="Germany",Tom Hardy FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Vin Diesel FHD DE" tvg-logo="" group-title="Germany",Vin Diesel FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Will Smith FHD DE" tvg-logo="" group-title="Germany",Will Smith FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Willem Dafoe FHD DE" tvg-logo="" group-title="Germany",Willem Dafoe FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Alfred Hitchcock FHD DE" tvg-logo="" group-title="Germany",Alfred Hitchcock FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Christopher Nolan FHD DE" tvg-logo="" group-title="Germany",Christopher Nolan FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Martin Scorsese FHD DE" tvg-logo="" group-title="Germany",Martin Scorsese FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Quentin Tarantino FHD DE" tvg-logo="" group-title="Germany",Quentin Tarantino FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Steven Spielberg FHD DE" tvg-logo="" group-title="Germany",Steven Spielberg FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Chicago Fire FHD DE" tvg-logo="" group-title="Germany",Chicago Fire FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Columbo FHD DE" tvg-logo="" group-title="Germany",Columbo FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Criminal Minds FHD DE" tvg-logo="" group-title="Germany",Criminal Minds FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Das A-Team FHD DE" tvg-logo="" group-title="Germany",Das A-Team FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Detektiv Conan FHD DE" tvg-logo="" group-title="Germany",Detektiv Conan FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Die Simpsons FHD DE" tvg-logo="" group-title="Germany",Die Simpsons FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Dragon Ball FHD DE" tvg-logo="" group-title="Germany",Dragon Ball FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Dragon Ball Z FHD DE" tvg-logo="" group-title="Germany",Dragon Ball Z FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Dragon Ball GT FHD DE" tvg-logo="" group-title="Germany",Dragon Ball GT FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Dragon Ball Super FHD DE" tvg-logo="" group-title="Germany",Dragon Ball Super FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Family Guy FHD DE" tvg-logo="" group-title="Germany",Family Guy FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="H?r Mal Wer Da H?mmert FHD DE" tvg-logo="" group-title="Germany",H?r Mal Wer Da H?mmert FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="King of Queens FHD DE" tvg-logo="" group-title="Germany",King of Queens FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Naruto FHD DE" tvg-logo="" group-title="Germany",Naruto FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Navy CIS FHD DE" tvg-logo="" group-title="Germany",Navy CIS FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="One Piece FHD DE" tvg-logo="" group-title="Germany",One Piece FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="South Park FHD DE" tvg-logo="" group-title="Germany",South Park FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="The Big Bang Theory FHD DE" tvg-logo="" group-title="Germany",The Big Bang Theory FHD DE
+#EXTINF:-1 tvg-id="" tvg-name="Two and a Half Men FHD DE" tvg-logo="" group-title="Germany",Two and a Half Men FHD DE
 #EXTINF:-1 tvg-id="" tvg-name="Asian Food Channel HD TH" tvg-logo="" group-title="Thailand",Asian Food Channel HD TH
 #EXTINF:-1 tvg-id="" tvg-name="True Premiere Football 1 HD TH" tvg-logo="" group-title="Thailand",True Premiere Football 1 HD TH
 #EXTINF:-1 tvg-id="" tvg-name="True Premiere Football 2 TH" tvg-logo="" group-title="Thailand",True Premiere Football 2 TH
@@ -10078,52 +10365,101 @@
 #EXTINF:-1 tvg-id="" tvg-name="HOLLYWOOD SPORT CINEMA HD 24/7 VIP UK" tvg-logo="" group-title="United Kingdom",HOLLYWOOD SPORT CINEMA HD 24/7 VIP UK
 #EXTINF:-1 tvg-id="" tvg-name="Peace TV Urdu VIP UK" tvg-logo="1" group-title="United Kingdom VIP",Peace TV Urdu VIP UK
 #EXTINF:-1 tvg-id="" tvg-name="TBN UK VIP UK" tvg-logo="1" group-title="United Kingdom VIP",TBN UK VIP UK
-#EXTINF:-1 tvg-id="" tvg-name="BOXING Kessler vs Joseph Viaplay Xtra VIP DK" tvg-logo="1" group-title="Denmark VIP",BOXING Kessler vs Joseph Viaplay Xtra VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 01 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 01 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 02 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 02 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 03 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 03 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 04 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 04 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 05 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 05 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 06 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 06 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 07 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 07 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 08 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 08 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 09 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 09 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 10 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 10 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 11 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 11 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 12 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 12 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 13 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 13 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 14 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 14 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 15 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 15 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 16 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 16 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 17 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 17 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 18 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 18 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 19 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 19 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 20 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 20 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 21 DK VIP" tvg-logo="1" group-title="Disney Plus DK VIP",Disney+ 21 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="BOXING Kessler vs Joseph Viaplay Xtra VIP DK" tvg-logo="1" group-title="Viaplay DK VIP",BOXING Kessler vs Joseph Viaplay Xtra VIP DK
 #EXTINF:-1 tvg-id="" tvg-name="V Sport Golf HD DK [Multi-Audio] VIP" tvg-logo="1" group-title="Denmark",V Sport Golf HD DK [Multi-Audio] VIP
-#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 1 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",TV2 Play 1 HD VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 2 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",TV2 Play 2 HD VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 3 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",TV2 Play 3 HD VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 4 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",TV2 Play 4 HD VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 5 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",TV2 Play 5 HD VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 6 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",TV2 Play 6 HD VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 7 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",TV2 Play 7 HD VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 8 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",TV2 Play 8 HD VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 9 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",TV2 Play 9 HD VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 10 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",TV2 Play 10 HD VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 11 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",TV2 Play 11 HD VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Sport News DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Sport News DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Sport News HD DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Sport News HD DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Sport News FHD DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Sport News FHD DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 1 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 1 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 2 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 2 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 3 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 3 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 4 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 4 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 5 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 5 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 6 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 6 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 7 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 7 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 8 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 8 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 9 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 9 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 10 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 10 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 11 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 11 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 12 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 12 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 13 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 13 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 14 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 14 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 15 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 15 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 16 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 16 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 17 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 17 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 18 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 18 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 19 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 19 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 20 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 20 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 21 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 21 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 22 VIP DK" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 22 VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 23 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 23 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 24 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 24 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 25 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 25 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 26 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 26 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 27 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 27 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 28 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 28 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 29 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 29 DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 30 DK VIP" tvg-logo="1" group-title="Denmark VIP",Viaplay Xtra 30 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 1 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 1 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 2 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 2 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 3 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 3 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 4 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 4 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 5 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 5 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 6 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 6 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 7 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 7 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 8 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 8 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 9 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 9 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 10 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 10 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 11 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 11 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 12 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 12 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 13 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 13 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 14 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 14 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 15 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 15 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 16 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 16 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 17 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 17 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 18 HD VIP DK" tvg-logo="1" group-title="TV2 Play DK VIP",TV2 Play 18 HD VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Sport News DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Sport News DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Sport News HD DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Sport News HD DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Sport News FHD DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Sport News FHD DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 1 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 1 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 2 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 2 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 3 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 3 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 4 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 4 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 5 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 5 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 6 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 6 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 7 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 7 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 8 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 8 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 9 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 9 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 10 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 10 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 11 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 11 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 12 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 12 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 13 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 13 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 14 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 14 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 15 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 15 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 16 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 16 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 17 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 17 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 18 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 18 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 19 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 19 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 20 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 20 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 21 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 21 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 22 VIP DK" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 22 VIP DK
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 23 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 23 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 24 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 24 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 25 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 25 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 26 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 26 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 27 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 27 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 28 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 28 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 29 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 29 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 30 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 30 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 31 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 31 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 32 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 32 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 33 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 33 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 34 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 34 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 35 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 35 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 36 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 36 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 37 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 37 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 38 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 38 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 39 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 39 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 40 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 40 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 41 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 41 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 42 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 42 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 43 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 43 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 44 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 44 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 45 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 45 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 46 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 46 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 47 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 47 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 48 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 48 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 49 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 49 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 50 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 50 DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 51 DK VIP" tvg-logo="1" group-title="Viaplay DK VIP",Viaplay Xtra 51 DK VIP
 #EXTINF:-1 tvg-id="" tvg-name="Bold+ HD VIP DK" tvg-logo="1" group-title="Denmark VIP",Bold+ HD VIP DK
 #EXTINF:-1 tvg-id="" tvg-name="DR Events 1 DK VIP" tvg-logo="1" group-title="Denmark VIP",DR Events 1 DK VIP
 #EXTINF:-1 tvg-id="" tvg-name="DR Events 2 DK VIP" tvg-logo="1" group-title="Denmark VIP",DR Events 2 DK VIP
@@ -10149,24 +10485,24 @@
 #EXTINF:-1 tvg-id="" tvg-name="Max Event 18 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",Max Event 18 HD VIP DK
 #EXTINF:-1 tvg-id="" tvg-name="Max Event 19 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",Max Event 19 HD VIP DK
 #EXTINF:-1 tvg-id="" tvg-name="Max Event 20 HD VIP DK" tvg-logo="1" group-title="Denmark VIP",Max Event 20 HD VIP DK
-#EXTINF:-1 tvg-id="C More First DK" tvg-name="C More First FHD DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",C More First FHD DK [Multi-Sub] VIP
-#EXTINF:-1 tvg-id="" tvg-name="V Film Premiere HD DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",V Film Premiere HD DK [Multi-Sub] VIP
+#EXTINF:-1 tvg-id="C More First DK" tvg-name="C More First FHD DK VIP" tvg-logo="1" group-title="Denmark",C More First FHD DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="V Film Premiere HD DK" tvg-logo="1" group-title="Denmark",V Film Premiere HD DK
 #EXTINF:-1 tvg-id="" tvg-name="V Film Premiere HD DK VIP" tvg-logo="1" group-title="Denmark",V Film Premiere HD DK VIP
-#EXTINF:-1 tvg-id="C More Hits DK" tvg-name="C More Hits FHD DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",C More Hits FHD DK [Multi-Sub] VIP
-#EXTINF:-1 tvg-id="" tvg-name="V Film Hits HD DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",V Film Hits HD DK [Multi-Sub] VIP
-#EXTINF:-1 tvg-id="" tvg-name="C More Stars FHD DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",C More Stars FHD DK [Multi-Sub] VIP
-#EXTINF:-1 tvg-id="" tvg-name="C More Stars HD DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",C More Stars HD DK [Multi-Sub] VIP
-#EXTINF:-1 tvg-id="" tvg-name="V Film Action HD DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",V Film Action HD DK [Multi-Sub] VIP
-#EXTINF:-1 tvg-id="" tvg-name="C More Series FHD DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",C More Series FHD DK [Multi-Sub] VIP
+#EXTINF:-1 tvg-id="C More Hits DK" tvg-name="C More Hits FHD DK VIP" tvg-logo="1" group-title="Denmark",C More Hits FHD DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="V Film Hits HD DK VIP" tvg-logo="1" group-title="Denmark",V Film Hits HD DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="C More Stars FHD DK VIP" tvg-logo="1" group-title="Denmark",C More Stars FHD DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="C More Stars HD DK VIP" tvg-logo="1" group-title="Denmark",C More Stars HD DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="V Film Action HD DK VIP" tvg-logo="1" group-title="Denmark",V Film Action HD DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="C More Series FHD DK VIP" tvg-logo="1" group-title="Denmark",C More Series FHD DK VIP
 #EXTINF:-1 tvg-id="C More Series DK" tvg-name="C More Series FHD VIP DK" tvg-logo="1" group-title="Denmark",C More Series FHD VIP DK
-#EXTINF:-1 tvg-id="" tvg-name="C More Series HD DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",C More Series HD DK [Multi-Sub] VIP
+#EXTINF:-1 tvg-id="" tvg-name="C More Series HD DK VIP" tvg-logo="1" group-title="Denmark",C More Series HD DK VIP
 #EXTINF:-1 tvg-id="" tvg-name="V Series FHD DK VIP" tvg-logo="1" group-title="Denmark",V Series FHD DK VIP
-#EXTINF:-1 tvg-id="" tvg-name="V Series HD DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",V Series HD DK [Multi-Sub] VIP
-#EXTINF:-1 tvg-id="" tvg-name="V Film Family DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",V Film Family DK [Multi-Sub] VIP
-#EXTINF:-1 tvg-id="" tvg-name="SF-Kanalen DK [Multi-Sub]" tvg-logo="1" group-title="Denmark",SF-Kanalen DK [Multi-Sub]
-#EXTINF:-1 tvg-id="" tvg-name="Viasat Explorer DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",Viasat Explorer DK [Multi-Sub] VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viasat History DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",Viasat History DK [Multi-Sub] VIP
-#EXTINF:-1 tvg-id="" tvg-name="Viasat Nature DK [Multi-Sub] VIP" tvg-logo="1" group-title="Denmark",Viasat Nature DK [Multi-Sub] VIP
+#EXTINF:-1 tvg-id="" tvg-name="V Series HD DK VIP" tvg-logo="1" group-title="Denmark",V Series HD DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="V Film Family DK VIP" tvg-logo="1" group-title="Denmark",V Film Family DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="SF-Kanalen DK" tvg-logo="1" group-title="Denmark",SF-Kanalen DK
+#EXTINF:-1 tvg-id="" tvg-name="Viasat Explorer DK VIP" tvg-logo="1" group-title="Denmark",Viasat Explorer DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viasat History DK VIP" tvg-logo="1" group-title="Denmark",Viasat History DK VIP
+#EXTINF:-1 tvg-id="" tvg-name="Viasat Nature DK VIP" tvg-logo="1" group-title="Denmark",Viasat Nature DK VIP
 #EXTINF:-1 tvg-id="" tvg-name="3Point.dk HD 24-7 VIP DK" tvg-logo="1" group-title="24-7 Denmark",3Point.dk HD 24-7 VIP DK
 #EXTINF:-1 tvg-id="" tvg-name="3point.dk 27-7 DK VIP" tvg-logo="1" group-title="24-7 Denmark",3point.dk 27-7 DK VIP
 #EXTINF:-1 tvg-id="" tvg-name="Boligkoeb i blinde 3 24-7 VIP DK" tvg-logo="1" group-title="24-7 Denmark",Boligkoeb i blinde 3 24-7 VIP DK
@@ -10243,6 +10579,13 @@
 #EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 16 VIP NO" tvg-logo="1" group-title="Norway VIP",Viaplay Xtra 16 VIP NO
 #EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 17 VIP NO" tvg-logo="1" group-title="Norway VIP",Viaplay Xtra 17 VIP NO
 #EXTINF:-1 tvg-id="" tvg-name="Viaplay Xtra 18 VIP NO" tvg-logo="1" group-title="Norway VIP",Viaplay Xtra 18 VIP NO
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 2 NO VIP" tvg-logo="1" group-title="TV2 Play NO VIP",TV2 Play 2 NO VIP
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 3 NO VIP" tvg-logo="1" group-title="TV2 Play NO VIP",TV2 Play 3 NO VIP
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 4 NO VIP" tvg-logo="1" group-title="TV2 Play NO VIP",TV2 Play 4 NO VIP
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 5 NO VIP" tvg-logo="1" group-title="TV2 Play NO VIP",TV2 Play 5 NO VIP
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 6 NO VIP" tvg-logo="1" group-title="TV2 Play NO VIP",TV2 Play 6 NO VIP
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 7 NO VIP" tvg-logo="1" group-title="TV2 Play NO VIP",TV2 Play 7 NO VIP
+#EXTINF:-1 tvg-id="" tvg-name="TV2 Play 8 NO VIP" tvg-logo="1" group-title="TV2 Play NO VIP",TV2 Play 8 NO VIP
 #EXTINF:-1 tvg-id="V Sport plus NO" tvg-name="V Sport Fotboll HD NO VIP (Multi-Audio)" tvg-logo="1" group-title="Norway",V Sport Fotboll HD NO VIP (Multi-Audio)
 #EXTINF:-1 tvg-id="" tvg-name="V Sport Motor HD NO VIP (Multi-Sub)" tvg-logo="1" group-title="Norway",V Sport Motor HD NO VIP (Multi-Sub)
 #EXTINF:-1 tvg-id="Viasat Film Action NO" tvg-name="V Film Action Nordic HD VIP (Multi-Sub)" tvg-logo="1" group-title="Norway",V Film Action Nordic HD VIP (Multi-Sub)
@@ -10390,6 +10733,24 @@
 #EXTINF:-1 tvg-id="" tvg-name="Sportbladet Live 9 VIP SE" tvg-logo="1" group-title="Sweden VIP",Sportbladet Live 9 VIP SE
 #EXTINF:-1 tvg-id="" tvg-name="Sportbladet Live 10 VIP SE" tvg-logo="1" group-title="Sweden VIP",Sportbladet Live 10 VIP SE
 #EXTINF:-1 tvg-id="" tvg-name="Sportbladet Live 11 VIP SE" tvg-logo="1" group-title="Sweden VIP",Sportbladet Live 11 VIP SE
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 01 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 01 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 02 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 02 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 03 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 03 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 04 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 04 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 05 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 05 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 06 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 06 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 07 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 07 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 08 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 08 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 09 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 09 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 10 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 10 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 11 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 11 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 12 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 12 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 13 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 13 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 14 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 14 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 15 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 15 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 16 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 16 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 17 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 17 SE VIP
+#EXTINF:-1 tvg-id="" tvg-name="Disney+ 18 SE VIP" tvg-logo="1" group-title="Disney Plus SE VIP",Disney+ 18 SE VIP
 #EXTINF:-1 tvg-id="" tvg-name="D+ Events 1 VIP SE" tvg-logo="1" group-title="Sweden VIP",D+ Events 1 VIP SE
 #EXTINF:-1 tvg-id="" tvg-name="D+ Events 2 VIP SE" tvg-logo="1" group-title="Sweden VIP",D+ Events 2 VIP SE
 #EXTINF:-1 tvg-id="" tvg-name="D+ Events 3 VIP SE" tvg-logo="1" group-title="Sweden VIP",D+ Events 3 VIP SE
